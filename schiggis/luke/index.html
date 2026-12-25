@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="bingbot" content="noindex, nofollow">
+<title>Start · Luke</title>
+<meta name="theme-color" content="#00d2ff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Luke">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="icon" type="image/png" href="assets/icon-180.png">
+<link rel="stylesheet" href="assets/style.css">
+<script>
+  // alte Links (luke/index.html#karte usw.) zur Flüsse-Seite weiterleiten
+  if (/^#(lernen|multiple-choice|eingeben|karte)$/.test(location.hash)) location.replace("fluesse/index.html" + location.hash);
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="../index.html"><span class="moon">L</span><span>Luke lernt<small>Schiggis · Startseite</small></span></a>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <h1>Hi Luke! 👋</h1>
+    <p>Was möchtest du heute üben?</p>
+  </section>
+  <div class="grid two">
+    <a class="card" href="fluesse/index.html"><div class="icon">🗺️</div><h3>Spaniens Flüsse</h3><p>Die 11 Flüsse auf der Karte lernen, auswählen und eintippen.</p></a>
+    <a class="card orange" href="spanisch/index.html"><div class="icon">🧩</div><h3>Spanisch: Verben</h3><p>ser, estar, saber und tener – Puzzle, Karteikarten und Test (yo soy, yo estoy, yo sé, yo tengo …).</p></a>
+    <a class="card orange" href="vokabeln/index.html"><div class="icon">🃏</div><h3>Spanisch: Vokabeln</h3><p>Schule, Zahlen, Farben und la casa – Karteikarten und ins Heft schreiben.</p></a>
+    <a class="card" href="deutsch/index.html"><div class="icon">✏️</div><h3>Deutsch</h3><p>Lernwörter anhören und ins Heft schreiben.</p></a>
+  </div>
+</main>
+<footer class="site-footer">Privater Lernbereich · Ergebnisse werden nur auf diesem Gerät gespeichert</footer>
+</body>
+</html>

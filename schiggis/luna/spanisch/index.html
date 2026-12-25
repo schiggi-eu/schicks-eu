@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="bingbot" content="noindex, nofollow">
+<title>Spanisch · Luna</title>
+<meta name="theme-color" content="#00d2ff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Luna">
+<link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="icon" type="image/png" href="../assets/icon-180.png">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  .flashcard .face .ex-es { font-weight: 600; margin-top: 10px; }
+  .special-keys button { min-width: 44px; }
+  .feedback .warn { margin-top: 6px; color: var(--orange-dark); font-weight: 600; }
+</style>
+</head>
+<body data-root="../" data-page="spanisch">
+<main>
+<h1>Spanisch Unidad 3</h1>
+
+<div class="btn-row" role="tablist">
+  <button class="btn teal" id="tab-karten" role="tab">🃏 Karteikarten</button>
+  <button class="btn ghost" id="tab-test" role="tab">✍️ Vokabeltest</button>
+</div>
+
+<section id="sec-karten">
+  <div class="settings">
+    <label for="flash-dir">Richtung</label>
+    <select id="flash-dir">
+      <option value="es-de">Spanisch → Deutsch</option>
+      <option value="de-es">Deutsch → Spanisch</option>
+    </select>
+    <label>Abschnitte</label>
+    <div class="chips" id="flash-chips"></div>
+  </div>
+  <div class="flash-wrap" id="es-flash"></div>
+</section>
+
+<section id="sec-test" hidden>
+  <p class="lead">Deutsch steht da – schreib das spanische Wort mit <strong>el / la</strong>. Bei „nuevo, -a“ reicht „nuevo“. Akzente zählen – die Knöpfe unter dem Feld helfen.</p>
+  <div class="settings">
+    <label>Abschnitte</label>
+    <div class="chips" id="vt-chips"></div>
+    <label for="vt-count">Anzahl Wörter</label>
+    <select id="vt-count">
+      <option value="10">10</option>
+      <option value="20" selected>20</option>
+      <option value="0">alle</option>
+    </select>
+    <div class="btn-row"><button class="btn" id="vt-start">▶ Test starten</button></div>
+  </div>
+  <div class="quiz" id="es-test"></div>
+</section>
+
+</main>
+<script src="../assets/data/vocab-es.js"></script>
+<script src="../assets/app.js"></script>
+<script>
+(function () {
+  "use strict";
+  // ---- Tabs
+  var tk = document.getElementById("tab-karten"), tt = document.getElementById("tab-test");
+  var sk = document.getElementById("sec-karten"), st = document.getElementById("sec-test");
+  function show(k) {
+    var test = k === "test";
+    sk.hidden = test; st.hidden = !test;
+    tk.className = "btn " + (test ? "ghost" : "teal");
+    tt.className = "btn " + (test ? "teal" : "ghost");
+  }
+  tk.onclick = function () { show("karten"); history.replaceState(null, "", "#karten"); };
+  tt.onclick = function () { show("test"); history.replaceState(null, "", "#test"); };
+  if (location.hash === "#test") show("test");
+
+  // ---- Daten
+  var V = window.VOCAB_ES.map(function (r) { return { s: r[0], es: r[1], de: r[2], ex: r[3] || "", exDe: r[4] || "", alt: r[5] }; });
+  var SECS = V.map(function (v) { return v.s; }).filter(function (s, i, a) { return a.indexOf(s) === i; });
+
+  // ---- Helfer
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  var store = {
+    get: function (k, d) { try { var v = localStorage.getItem("luna.es." + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem("luna.es." + k, JSON.stringify(v)); } catch (e) {} }
+  };
+  function wrong() { return store.get("wrong", {}); }
+  function markWrong(k) { var m = wrong(); m[k] = (m[k] || 0) + 1; store.set("wrong", m); }
+  function markRight(k) { var m = wrong(); if (m[k]) { m[k]--; if (m[k] <= 0) delete m[k]; store.set("wrong", m); } }
+
+  // Vorlesen (Spanisch)
+  var voice = null;
+  function pickVoice() { var vs = speechSynthesis.getVoices(); voice = vs.find(function (v) { return v.lang === "es-ES"; }) || vs.find(function (v) { return v.lang && v.lang.indexOf("es") === 0; }) || null; }
+  if ("speechSynthesis" in window) { pickVoice(); speechSynthesis.addEventListener("voiceschanged", pickVoice); }
+  function speak(t) {
+    if (!("speechSynthesis" in window)) return;
+    speechSynthesis.cancel();
+    t = t.replace(/\(irr\.\)/g, "").replace(/\(|\)/g, "").replace(/…/g, "").replace(/,\s*-a\b/g, "").replace(/\//g, ", ");
+    var u = new SpeechSynthesisUtterance(t); u.lang = "es-ES"; if (voice) u.voice = voice; u.rate = 0.85;
+    speechSynthesis.speak(u);
+  }
+
+  // Richtige Antworten: "nuevo, -a" → nuevo/nueva; (…) freiwillig; a/b → eins reicht
+  function base(s) { return s.toLowerCase().replace(/[¿?¡!.,;:…"“„()]/g, " ").replace(/\s+/g, " ").trim(); }
+  function noAcc(s) { return s.normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+  function answers(v) {
+    var out = [];
+    function add(x) { x = base(x); if (x && out.indexOf(x) < 0) out.push(x); }
+    var raw = v.es.replace(/\s*\(irr\.\)/, "");
+    var parts = raw.indexOf("algo/a alguien") >= 0 ? [raw.replace("algo/a alguien", "algo"), raw.replace("algo/a alguien", "a alguien"), raw.replace(" algo/a alguien", "")]
+              : raw.split("/");
+    parts.forEach(function (p) {
+      var forms = [p];
+      var m = p.match(/^(.*?)o, -a(.*)$/);           // nuevo, -a → nuevo / nueva
+      if (m) forms = [m[1] + "o" + m[2], m[1] + "a" + m[2]];
+      forms.forEach(function (f) {
+        add(f.replace(/[()]/g, ""));                    // mit Klammerinhalt
+        add(f.replace(/\s*\([^)]*\)/g, ""));            // ohne Klammerinhalt
+        if (/ algo$/.test(f)) add(f.replace(/ algo$/, ""));
+      });
+    });
+    if (v.alt) add(v.alt);
+    return out;
+  }
+  function check(input, v) {
+    var a = answers(v), n = base(input);
+    if (!n) return null;
+    if (a.indexOf(n) >= 0) return "ok";
+    if (a.map(noAcc).indexOf(noAcc(n)) >= 0) return "accent";
+    // Artikel vergessen?
+    var noArt = a.map(function (x) { return x.replace(/^(el|la|los|las) /, ""); });
+    if (noArt.indexOf(n) >= 0 || noArt.map(noAcc).indexOf(noAcc(n)) >= 0) return "article";
+    return "no";
+  }
+
+  // ---- Abschnitt-Chips
+  function chips(el) {
+    var sel = [], onlyWrong = false, cb = function () {};
+    el.innerHTML = '<button class="chip on" data-s="*">Alle</button>' +
+      SECS.map(function (s) { return '<button class="chip" data-s="' + esc(s) + '">' + esc(s) + '</button>'; }).join("") +
+      '<button class="chip" data-s="!">⚠ Meine Fehlerwörter</button>';
+    el.addEventListener("click", function (e) {
+      var b = e.target.closest(".chip"); if (!b) return;
+      var s = b.dataset.s;
+      if (s === "*") { sel = []; onlyWrong = false; }
+      else if (s === "!") onlyWrong = !onlyWrong;
+      else sel = sel.indexOf(s) >= 0 ? sel.filter(function (x) { return x !== s; }) : sel.concat(s);
+      el.querySelectorAll(".chip").forEach(function (c) {
+        var d = c.dataset.s;
+        c.classList.toggle("on", d === "*" ? (!sel.length && !onlyWrong) : d === "!" ? onlyWrong : sel.indexOf(d) >= 0);
+      });
+      cb();
+    });
+    return {
+      list: function () { var w = wrong(); return V.filter(function (v) { return (!sel.length || sel.indexOf(v.s) >= 0) && (!onlyWrong || w[v.es]); }); },
+      onChange: function (f) { cb = f; }
+    };
+  }
+
+  // ---- Karteikarten
+  var flashEl = document.getElementById("es-flash"), dirSel = document.getElementById("flash-dir");
+  var fc = chips(document.getElementById("flash-chips"));
+  function startFlash() {
+    var deck = shuffle(fc.list()), i = 0, known = 0, de2es = dirSel.value === "de-es";
+    function render() {
+      if (!deck.length) { flashEl.innerHTML = "<p>Keine Karten in dieser Auswahl.</p>"; return; }
+      if (i >= deck.length) {
+        flashEl.innerHTML = '<div class="result"><div class="score">' + known + ' / ' + deck.length + '</div><div>gewusst</div>' +
+          '<div class="btn-row" style="justify-content:center"><button class="btn teal again">Nochmal mischen</button></div></div>';
+        flashEl.querySelector(".again").onclick = startFlash; return;
+      }
+      var v = deck[i];
+      var esFace = '<div class="big">' + esc(v.es) + '</div>' + (v.ex ? '<div class="small ex-es">' + esc(v.ex) + '</div>' : "");
+      var deFace = '<div class="big">' + esc(v.de) + '</div>' + (v.exDe ? '<div class="small">' + esc(v.exDe) + '</div>' : "");
+      var front = de2es ? deFace : '<div class="big">' + esc(v.es) + '</div>';
+      var back = de2es ? esFace : deFace + (v.ex ? '<div class="small ex-es">' + esc(v.ex) + '</div>' : "");
+      flashEl.innerHTML =
+        '<div class="flash-meta"><span>Karte ' + (i + 1) + ' / ' + deck.length + ' · ' + esc(v.s) + '</span><span>✓ ' + known + '</span></div>' +
+        '<div class="flashcard" tabindex="0" role="button" aria-label="Karte umdrehen"><div class="inner">' +
+          '<div class="face front">' + front + '<div class="small">antippen zum Umdrehen</div></div>' +
+          '<div class="face back">' + back + '</div>' +
+        '</div></div>' +
+        '<div class="btn-row" style="justify-content:center">' +
+          '<button class="btn ghost no">✗ Nochmal</button><button class="btn teal yes">✓ Wusste ich</button>' +
+          '<button class="say" aria-label="Vorlesen">🔊</button></div>';
+      var card = flashEl.querySelector(".flashcard");
+      function flip() { card.classList.toggle("flipped"); }
+      card.onclick = flip;
+      card.onkeydown = function (e) { if (e.key === " " || e.key === "Enter") { e.preventDefault(); flip(); } };
+      flashEl.querySelector(".yes").onclick = function () { known++; markRight(v.es); i++; render(); };
+      flashEl.querySelector(".no").onclick = function () { markWrong(v.es); deck.push(v); i++; render(); };
+      flashEl.querySelector(".say").onclick = function (e) { e.stopPropagation(); speak(v.es); };
+    }
+    render();
+  }
+  dirSel.onchange = startFlash; fc.onChange(startFlash); startFlash();
+
+  // ---- Vokabeltest (Deutsch → Spanisch)
+  var testEl = document.getElementById("es-test"), countSel = document.getElementById("vt-count");
+  var tc = chips(document.getElementById("vt-chips"));
+  var KEYS = ["á", "é", "í", "ó", "ú", "ñ", "ü", "¿", "¡"];
+  function runTest(pool) {
+    var list = shuffle(pool), n = +countSel.value;
+    if (n && n < list.length) list = list.slice(0, n);
+    if (!list.length) { testEl.innerHTML = "<p>Keine Wörter in dieser Auswahl. Wähle andere Abschnitte.</p>"; return; }
+    var i = 0, correct = 0, missed = [], done = false;
+    function render() {
+      if (i >= list.length) return finish();
+      done = false;
+      var v = list[i];
+      testEl.innerHTML =
+        '<div class="progress"><span style="width:' + Math.round(100 * i / list.length) + '%"></span></div>' +
+        '<div class="q-card"><div class="q-num">Frage ' + (i + 1) + ' von ' + list.length + ' · ✓ ' + correct + '</div>' +
+        '<div class="q-text">' + esc(v.de) + '</div>' +
+        '<div class="answer-row"><input type="text" class="ans" lang="es" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="auf Spanisch …"><button class="btn teal check">Prüfen</button></div>' +
+        '<div class="special-keys">' + KEYS.map(function (k) { return '<button class="btn ghost key" type="button">' + k + '</button>'; }).join("") + '</div>' +
+        '<div class="feedback"></div>' +
+        '<div class="btn-row next-row" style="display:none"><button class="btn next">Weiter →</button><button class="say" aria-label="Vorlesen">🔊</button></div></div>';
+      var inp = testEl.querySelector(".ans");
+      setTimeout(function () { inp.focus({ preventScroll: true }); }, 30);
+      testEl.querySelectorAll(".key").forEach(function (b) {
+        b.onclick = function () {
+          var s = inp.selectionStart || inp.value.length, e = inp.selectionEnd || s;
+          inp.value = inp.value.slice(0, s) + b.textContent + inp.value.slice(e);
+          inp.focus(); inp.setSelectionRange(s + 1, s + 1);
+        };
+      });
+      testEl.querySelector(".check").onclick = evaluate;
+      inp.onkeydown = function (e) { if (e.key === "Enter") { e.preventDefault(); done ? next() : evaluate(); } };
+      testEl.querySelector(".next").onclick = next;
+      testEl.querySelector(".say").onclick = function () { speak(v.es); };
+    }
+    function evaluate() {
+      if (done) return;
+      var v = list[i], inp = testEl.querySelector(".ans"), r = check(inp.value, v);
+      if (r === null) { inp.focus(); return; }
+      done = true; inp.readOnly = true; testEl.querySelector(".check").disabled = true;
+      var ok = r === "ok";
+      var fb = testEl.querySelector(".feedback");
+      fb.className = "feedback show " + (ok ? "ok" : "no");
+      fb.innerHTML = (ok ? "<strong>¡Muy bien! 🎉</strong> " + esc(v.es)
+          : "<strong>Leider falsch.</strong> Richtig: <strong>" + esc(v.es) + "</strong>" +
+            (r === "accent" ? '<div class="warn">Fast! Nur der Akzent fehlt oder sitzt falsch.</div>' : "") +
+            (r === "article" ? '<div class="warn">Fast! Der Artikel (el / la) fehlt.</div>' : "")) +
+        (v.ex ? '<div class="expl">' + esc(v.ex) + (v.exDe ? " – " + esc(v.exDe) : "") + "</div>" : "");
+      if (ok) { correct++; markRight(v.es); } else { missed.push(v); markWrong(v.es); }
+      testEl.querySelector(".next-row").style.display = "flex";
+      setTimeout(function () { testEl.querySelector(".next").focus({ preventScroll: true }); }, 30);
+    }
+    function next() { i++; render(); testEl.scrollIntoView({ block: "nearest" }); }
+    function finish() {
+      var pct = Math.round(100 * correct / list.length);
+      var msg = pct >= 90 ? "¡Fantástico! Das sitzt. 🌟" : pct >= 70 ? "Gut gemacht! Noch ein bisschen üben. 💪" : pct >= 50 ? "Ordentlich – die Fehler nochmal wiederholen. 🙂" : "Weiter üben – du schaffst das! 📚";
+      testEl.innerHTML = '<div class="result"><div class="score">' + correct + ' / ' + list.length + '</div><div>' + pct + ' % richtig · ' + msg + '</div>' +
+        (missed.length ? '<div class="review-list"><strong>Diese solltest du wiederholen:</strong><ul>' +
+          missed.map(function (v) { return "<li>" + esc(v.de) + " → <strong>" + esc(v.es) + "</strong></li>"; }).join("") + "</ul></div>" : "") +
+        '<div class="btn-row" style="justify-content:center">' +
+          (missed.length ? '<button class="btn retry">Nur Fehler wiederholen</button>' : "") +
+          '<button class="btn teal restart">Neu starten</button></div></div>';
+      var r = testEl.querySelector(".retry"); if (r) r.onclick = function () { var c = countSel.value; countSel.value = "0"; runTest(missed); countSel.value = c; };
+      testEl.querySelector(".restart").onclick = function () { runTest(tc.list()); };
+    }
+    render();
+  }
+  document.getElementById("vt-start").onclick = function () { runTest(tc.list()); testEl.scrollIntoView({ behavior: "smooth", block: "start" }); };
+})();
+</script>
+</body>
+</html>
