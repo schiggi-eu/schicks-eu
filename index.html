@@ -87,14 +87,27 @@
 <section id="kontakt" class="contact"><div class="wrap">
 <div class="rule"></div>
 <h2>Lassen Sie uns sprechen.</h2><p>Ob komplexe Bewertung, Risikofrage oder Zweitmeinung zu einem Modell – ich freue mich auf Ihre Nachricht.</p>
-<div class="cta"><a class="btn gold" href="mailto:info@schicks.eu">E-Mail schreiben →</a><a class="btn line" href="https://www.linkedin.com/in/markus-schicks-a7768b44/" target="_blank" rel="me noopener">LinkedIn-Profil</a></div>
-<p class="mail"><a href="mailto:info@schicks.eu">info@schicks.eu</a></p>
+<form class="cform" action="mailto:info@schicks.eu" method="post" enctype="text/plain" data-sub="Anfrage über schicks.eu" data-time="Wunschtermin" data-done="Ihr E-Mail-Programm öffnet sich mit der fertigen Nachricht. Bitte senden Sie sie dort ab." data-long="Ihr Text ist für die automatische Übergabe zu lang. Bitte kopieren Sie ihn und senden Sie ihn an info@schicks.eu." data-copy="Text kopieren" data-copied="Kopiert">
+<div><label for="c-name">Name *</label><input id="c-name" name="name" type="text" autocomplete="name" maxlength="120" required></div>
+<div><label for="c-comp">Unternehmen <span>(optional)</span></label><input id="c-comp" name="unternehmen" type="text" autocomplete="organization" maxlength="120"></div>
+<div class="full"><label for="c-time">Wunschtermin für ein Gespräch <span>(optional)</span></label><input id="c-time" name="wunschtermin" type="text" autocomplete="off" maxlength="120"></div>
+<div class="full"><label for="c-msg">Nachricht *</label><textarea id="c-msg" name="nachricht" rows="6" required></textarea></div>
+<div class="send full"><button class="btn gold" type="submit">E-Mail vorbereiten →</button></div>
+<p class="note full">Der Knopf öffnet Ihr E-Mail-Programm mit der fertigen Nachricht. Diese Website überträgt und speichert dabei nichts.</p>
+<div class="after full" hidden><p class="msg" role="status"></p><p class="alt">Es öffnet sich nichts? Kopieren Sie den Text und senden Sie ihn an info@schicks.eu.</p><button class="btn line" type="button">Text kopieren</button></div>
+</form>
+<p class="mail">Oder direkt: <a href="mailto:info@schicks.eu">info@schicks.eu</a> · <a href="https://www.linkedin.com/in/markus-schicks-a7768b44/" target="_blank" rel="me noopener">LinkedIn</a></p>
 </div></section>
 </main>
 <footer><div class="wrap"><span class="fb"><img class="mark" src="/logo-mark.svg" alt="" width="40" height="40"><span>© <span id="y">2026</span> Dr. Markus Schicks Consulting · Gdańsk</span></span>
 <span><a href="https://www.linkedin.com/in/markus-schicks-a7768b44/" rel="me noopener" target="_blank">LinkedIn</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></span></div></footer>
 <script>
 document.getElementById("y").textContent=new Date().getFullYear();
+const f=document.querySelector(".cform");if(f){const v=n=>f.elements[n].value.trim(),d=f.dataset,h=f.querySelector(".after"),c=h.querySelector("button");
+const text=()=>[v("nachricht"),v("wunschtermin")&&d.time+": "+v("wunschtermin"),[v("name"),v("unternehmen")].filter(Boolean).join("\n")].filter(Boolean).join("\n\n");
+f.addEventListener("submit",e=>{e.preventDefault();const s=d.sub+" – "+[v("name"),v("unternehmen")].filter(Boolean).join(", "),u="mailto:info@schicks.eu?subject="+encodeURIComponent(s)+"&body="+encodeURIComponent(text().replace(/\r?\n/g,"\r\n")),ok=u.length<1950;
+h.hidden=false;c.textContent=d.copy;f.querySelector(".msg").textContent=ok?d.done:d.long;f.querySelector(".alt").hidden=!ok;if(ok)location.href=u});
+c.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(text())}catch(x){const a=document.createElement("textarea");a.value=text();document.body.append(a);a.select();document.execCommand("copy");a.remove();c.focus()}c.textContent=d.copied})}
 document.querySelectorAll(".lang a").forEach(a=>a.addEventListener("click",()=>{try{localStorage.setItem("lang",a.lang)}catch(e){}}));
 const b=document.querySelector(".burger");b.addEventListener("click",()=>{const o=document.body.classList.toggle("nav-open");b.setAttribute("aria-expanded",o)});
 document.querySelectorAll("#mnav a").forEach(a=>a.addEventListener("click",()=>{document.body.classList.remove("nav-open");b.setAttribute("aria-expanded","false")}));

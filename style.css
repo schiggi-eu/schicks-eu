@@ -141,6 +141,21 @@ h2{font-family:var(--serif);font-weight:600;font-size:clamp(32px,3.6vw,46px);lin
 .contact .rule{margin:0 auto 26px}
 .contact p{color:#c7d0de;max-width:560px;margin:18px auto 0}
 .contact .cta{justify-content:center}
+.cform{display:grid;grid-template-columns:1fr 1fr;gap:20px 24px;max-width:720px;margin:44px auto 0;text-align:left}
+.cform .full{grid-column:1/-1}
+.cform label{display:block;font-size:14px;font-weight:600;margin-bottom:7px}
+.cform label span{font-weight:400;color:#c7d0de}
+.cform input,.cform textarea{display:block;width:100%;font:inherit;font-size:16px;line-height:1.5;color:#fff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.5);border-radius:0;padding:11px 14px;-webkit-appearance:none;appearance:none}
+.cform textarea{resize:vertical;min-height:150px}
+.cform input:focus,.cform textarea:focus{outline:2px solid var(--gold-t);outline-offset:1px}
+.cform .btn{font-family:inherit;cursor:pointer}
+.cform .btn.line{background:none}
+.contact .cform p{max-width:none;margin:0}
+.contact .cform .note{font-size:14px}
+.cform .after{border-left:3px solid var(--gold);padding:2px 0 2px 18px}
+.contact .cform .msg{color:#fff;font-weight:600}
+.contact .cform .alt{font-size:15px;margin-top:6px}
+.cform .after .btn{margin-top:14px}
 .contact .mail{margin-top:26px;font-size:15px}
 .contact .mail a{color:#e8edf5;text-decoration:none;border-bottom:1px solid rgba(200,162,74,.6)}
 
@@ -196,6 +211,8 @@ footer a:hover{color:#fff}
  .claim{font-size:36px;margin:22px 0 16px}
  h1.name{font-size:26px}
  .cta .btn{flex:1 1 100%;justify-content:center}
+ .cform{grid-template-columns:1fr}
+ .cform .btn{width:100%;justify-content:center}
  .proof{grid-template-columns:1fr}
  .proof>div{padding:26px 24px;border-right:0;border-bottom:1px solid var(--line)}
  .proof>div:last-child{border-bottom:0}
@@ -208,7 +225,7 @@ footer a:hover{color:#fff}
 }
 @media (max-width:380px){.bn small{letter-spacing:.1em;font-size:9.5px}.bn{font-size:18px}}
 @media print{
- .top,.burger,.cta,footer{display:none}
+ .top,.burger,.cta,.cform,footer{display:none}
  .reveal{opacity:1!important;transform:none!important}
  .hero,.navyband,.contact,.creds{background:#fff!important;color:#000!important}
  .hero-pic{display:none}
