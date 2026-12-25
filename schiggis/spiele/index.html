@@ -12,6 +12,14 @@
 <link rel="icon" href="../assets/icon-180.png" type="image/png">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
 <link rel="stylesheet" href="../assets/schiggis.css">
+<style>
+.kopf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;margin-bottom:18px}
+.spiele-seite .kopf h1{margin:0}
+.sprache{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--cyan-soft)}
+.sprache button{min-height:44px;padding:0 14px;border:0;border-radius:11px;background:none;font:600 15px var(--sans);color:var(--deep);cursor:pointer}
+.sprache [aria-pressed=true]{background:var(--deep);color:#fff}
+@media(min-width:861px){.dd+.dd .dd-menu{left:auto;right:-18px}}
+</style>
 </head>
 <body>
 
@@ -86,7 +94,8 @@
 
 <main>
   <section class="wrap cards spiele-seite">
-    <h1>Spiele</h1>
+    <div class="kopf"><h1>Spiele</h1>
+      <div class="sprache" role="group" aria-label="Language / Sprache / Język"><button lang="en" aria-label="English">EN</button><button lang="de" aria-label="Deutsch">DE</button><button lang="pl" aria-label="Polski">PL</button></div></div>
     <div class="grid">
       <article class="card spiele">
         <div class="card-top"><span class="badge">3D-Abenteuer</span><span class="emoji" aria-hidden="true">🚀</span></div>
@@ -134,5 +143,40 @@
 </div></footer>
 
 <script src="../assets/schiggis.js"></script>
+<script>
+/* Diese Seite in EN, DE, PL: deutscher Text = Schlüssel. Sprache gemeinsam mit den Logikspielen (logik.lang) */
+(function () {
+  "use strict";
+  const L = "30 Level, von leicht bis extrem. Auf Deutsch, Englisch und Polnisch.", LE = "30 levels, from easy to extreme. In English, German and Polish.", LP = "30 poziomów, od łatwych po ekstremalne. Po polsku, angielsku i niemiecku.";
+  const D = {
+    "Spiele": ["Games", "Gry"], "Übersicht": ["Overview", "Przegląd"], "Logikspiele": ["Logic games", "Gry logiczne"], "Familienbereich": ["Family area", "Strefa rodzinna"], "Spielen →": ["Play →", "Graj →"],
+    "3D-Abenteuer": ["3D adventure", "Przygoda 3D"], "Galaxy Rescue – Teile 1 bis 4": ["Galaxy Rescue – Parts 1 to 4", "Galaxy Rescue – części od 1 do 4"],
+    "Hilf Astronaut Pip, das Sternenwal-Baby Nimbo nach Hause zu bringen. Auf Deutsch, Englisch und Polnisch, allein oder zu zweit.": ["Help astronaut Pip bring the baby star whale Nimbo home. In English, German and Polish, for one or two players.", "Pomóż astronaucie Pipowi odprowadzić do domu małego gwiezdnego wieloryba Nimbo. Po polsku, angielsku i niemiecku, dla jednej lub dwóch osób."],
+    "Kisten auf Eis": ["Crates on Ice", "Skrzynie na lodzie"], "Zwei auf einmal": ["Two at Once", "Dwóch naraz"], "Rohre unter Druck": ["Pipes under Pressure", "Rury pod ciśnieniem"], "Laserlabor": ["Laser Lab", "Laboratorium laserowe"], "Sternenschlacht": ["Star Battle", "Gwiezdna bitwa"],
+    "Logik · Schieben": ["Logic · Pushing", "Logika · Przesuwanie"], "Logik · Spiegeln": ["Logic · Mirroring", "Logika · Odbicie"], "Logik · Verbinden": ["Logic · Connecting", "Logika · Łączenie"], "Logik · Lenken": ["Logic · Steering", "Logika · Kierowanie"], "Logik · Kombinieren": ["Logic · Deduction", "Logika · Dedukcja"],
+    ["Kisten rutschen, bis etwas sie stoppt. Die schwere braucht Anlauf. " + L]: ["Crates slide until something stops them. The heavy one needs a run-up. " + LE, "Skrzynie ślizgają się, aż coś je zatrzyma. Ciężka wymaga rozbiegu. " + LP],
+    ["Ein Zug bewegt zwei Roboter, einer davon spiegelverkehrt. " + L]: ["One move steers two robots, one of them mirrored. " + LE, "Jeden ruch porusza dwa roboty, z czego jeden w lustrzanym odbiciu. " + LP],
+    ["Jede Gabelung halbiert den Druck. Jeder Kreis braucht genau seine Zahl. " + L]: ["Every fork splits the pressure in half. Each circle needs exactly its number. " + LE, "Każde rozgałęzienie dzieli ciśnienie na pół. Każde koło potrzebuje dokładnie swojej liczby. " + LP],
+    ["Spiegel setzen, bis jeder Strahl sein Ziel trifft. " + L]: ["Place mirrors until every beam hits its target. " + LE, "Ustawiaj lustra, aż każdy promień trafi w swój cel. " + LP],
+    ["Reine Logik: Wo dürfen die Sterne stehen? " + L]: ["Pure logic: where can the stars go? " + LE, "Czysta logika: gdzie mogą stać gwiazdy? " + LP],
+    "Privater Familienbereich · wird von Suchmaschinen nicht erfasst": ["Private family area · not listed by search engines", "Prywatna strefa rodzinna · niewidoczna w wyszukiwarkach"],
+    "Englisch": ["English", "Angielski"], "Spanisch": ["Spanish", "Hiszpański"], "Deutsch": ["German", "Niemiecki"], "Mathe": ["Maths", "Matematyka"], "Vokabeln": ["Vocabulary", "Słówka"], "Unregelmäßige Verben": ["Irregular verbs", "Czasowniki nieregularne"], "Vokabeln Unidad 3": ["Vocabulary Unidad 3", "Słówka Unidad 3"], "Mathe-Test 1": ["Maths test 1", "Test z matematyki 1"], "Mathe-Test 2": ["Maths test 2", "Test z matematyki 2"],
+    "Spaniens Flüsse": ["Rivers of Spain", "Rzeki Hiszpanii"], "Lernen": ["Learn", "Nauka"], "Auswählen": ["Choose", "Wybieranie"], "Eintippen": ["Type", "Wpisywanie"], "Auf der Karte": ["On the map", "Na mapie"], "Vokabeln: Karteikarten": ["Vocabulary: flashcards", "Słówka: fiszki"], "Vokabeln: Ins Heft": ["Vocabulary: in your notebook", "Słówka: do zeszytu"], "Lernwörter": ["Spelling words", "Słowa do nauki"]
+  };
+  const LG = ["en", "de", "pl"], KEY = "logik.lang", nodes = [], w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (w.nextNode()) { const n = w.currentNode, k = n.data.trim(); if (D[k]) nodes.push([n, k, n.data]); }
+  const btns = [...document.querySelectorAll(".sprache button")], burger = document.querySelector(".burger");
+  function set(l) {
+    nodes.forEach(([n, k, d]) => { n.data = l === "de" ? d : d.replace(k, () => D[k][l === "en" ? 0 : 1]); });
+    document.documentElement.lang = l; document.title = { en: "Games", de: "Spiele", pl: "Gry" }[l] + " · Schiggis"; burger.setAttribute("aria-label", l === "de" ? "Menü" : "Menu");
+    btns.forEach(b => b.setAttribute("aria-pressed", String(b.lang === l)));
+    try { localStorage.setItem(KEY, JSON.stringify(l)); } catch (e) { /* privater Modus */ }
+  }
+  let l; try { l = JSON.parse(localStorage.getItem(KEY)); } catch (e) { /* privater Modus */ }
+  if (!LG.includes(l)) { l = (navigator.language || "").slice(0, 2); if (!LG.includes(l)) l = "en"; }
+  btns.forEach(b => b.addEventListener("click", () => set(b.lang)));
+  set(l);
+})();
+</script>
 </body>
 </html>
