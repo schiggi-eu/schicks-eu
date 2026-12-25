@@ -100,37 +100,37 @@
       <article class="card spiele">
         <div class="card-top"><span class="badge">3D-Abenteuer</span><span class="emoji" aria-hidden="true">🚀</span></div>
         <h2>Galaxy Rescue – Teile 1 bis 4</h2>
-        <p>Hilf Astronaut Pip, das Sternenwal-Baby Nimbo nach Hause zu bringen. Auf Deutsch, Englisch und Polnisch, allein oder zu zweit.</p>
+        <p>Bring Sternenwal-Baby Nimbo nach Hause. Quer durch die Galaxie, allein oder zu zweit.</p>
         <a class="go" href="galaxy-rescue/index.html">Spielen →</a>
       </article>
       <article class="card spiele">
         <div class="card-top"><span class="badge">Logik · Schieben</span><span class="emoji" aria-hidden="true">📦</span></div>
         <h2>Kisten auf Eis</h2>
-        <p>Kisten rutschen, bis etwas sie stoppt. Die schwere braucht Anlauf. 30 Level, von leicht bis extrem. Auf Deutsch, Englisch und Polnisch.</p>
+        <p>Ein Schubs, und die Kiste saust davon. Aber wo bleibt sie stehen?</p>
         <a class="go" href="kisten/index.html">Spielen →</a>
       </article>
       <article class="card spiele">
         <div class="card-top"><span class="badge">Logik · Spiegeln</span><span class="emoji" aria-hidden="true">🤖</span></div>
         <h2>Zwei auf einmal</h2>
-        <p>Ein Zug bewegt zwei Roboter, einer davon spiegelverkehrt. 30 Level, von leicht bis extrem. Auf Deutsch, Englisch und Polnisch.</p>
+        <p>Du steuerst zwei Roboter zugleich. Einer macht alles spiegelverkehrt.</p>
         <a class="go" href="zwei/index.html">Spielen →</a>
       </article>
       <article class="card spiele">
         <div class="card-top"><span class="badge">Logik · Verbinden</span><span class="emoji" aria-hidden="true">🔧</span></div>
         <h2>Rohre unter Druck</h2>
-        <p>Jede Gabelung halbiert den Druck. Jeder Kreis braucht genau seine Zahl. 30 Level, von leicht bis extrem. Auf Deutsch, Englisch und Polnisch.</p>
+        <p>Dreh die Rohre, bis alles leuchtet. Doch jede Gabelung halbiert den Druck!</p>
         <a class="go" href="rohre/index.html">Spielen →</a>
       </article>
       <article class="card spiele">
         <div class="card-top"><span class="badge">Logik · Lenken</span><span class="emoji" aria-hidden="true">🔦</span></div>
         <h2>Laserlabor</h2>
-        <p>Spiegel setzen, bis jeder Strahl sein Ziel trifft. 30 Level, von leicht bis extrem. Auf Deutsch, Englisch und Polnisch.</p>
+        <p>Lenk die Strahlen mit Spiegeln ins Ziel. Rot und Blau ergeben Violett.</p>
         <a class="go" href="laser/index.html">Spielen →</a>
       </article>
       <article class="card spiele">
         <div class="card-top"><span class="badge">Logik · Kombinieren</span><span class="emoji" aria-hidden="true">⭐</span></div>
         <h2>Sternenschlacht</h2>
-        <p>Reine Logik: Wo dürfen die Sterne stehen? 30 Level, von leicht bis extrem. Auf Deutsch, Englisch und Polnisch.</p>
+        <p>Sterne dulden keine Nachbarn. Findest du für jeden den einen Platz?</p>
         <a class="go" href="sterne/index.html">Spielen →</a>
       </article>
     </div>
@@ -147,18 +147,17 @@
 /* Diese Seite in EN, DE, PL: deutscher Text = Schlüssel. Sprache gemeinsam mit den Logikspielen (logik.lang) */
 (function () {
   "use strict";
-  const L = "30 Level, von leicht bis extrem. Auf Deutsch, Englisch und Polnisch.", LE = "30 levels, from easy to extreme. In English, German and Polish.", LP = "30 poziomów, od łatwych po ekstremalne. Po polsku, angielsku i niemiecku.";
   const D = {
     "Spiele": ["Games", "Gry"], "Übersicht": ["Overview", "Przegląd"], "Logikspiele": ["Logic games", "Gry logiczne"], "Familienbereich": ["Family area", "Strefa rodzinna"], "Spielen →": ["Play →", "Graj →"],
     "3D-Abenteuer": ["3D adventure", "Przygoda 3D"], "Galaxy Rescue – Teile 1 bis 4": ["Galaxy Rescue – Parts 1 to 4", "Galaxy Rescue – części od 1 do 4"],
-    "Hilf Astronaut Pip, das Sternenwal-Baby Nimbo nach Hause zu bringen. Auf Deutsch, Englisch und Polnisch, allein oder zu zweit.": ["Help astronaut Pip bring the baby star whale Nimbo home. In English, German and Polish, for one or two players.", "Pomóż astronaucie Pipowi odprowadzić do domu małego gwiezdnego wieloryba Nimbo. Po polsku, angielsku i niemiecku, dla jednej lub dwóch osób."],
+    "Bring Sternenwal-Baby Nimbo nach Hause. Quer durch die Galaxie, allein oder zu zweit.": ["Bring baby star whale Nimbo home. Right across the galaxy, solo or with a friend.", "Odprowadź do domu małego gwiezdnego wieloryba Nimbo. Przez całą galaktykę, solo albo we dwoje."],
     "Kisten auf Eis": ["Crates on Ice", "Skrzynie na lodzie"], "Zwei auf einmal": ["Two at Once", "Dwóch naraz"], "Rohre unter Druck": ["Pipes under Pressure", "Rury pod ciśnieniem"], "Laserlabor": ["Laser Lab", "Laboratorium laserowe"], "Sternenschlacht": ["Star Battle", "Gwiezdna bitwa"],
     "Logik · Schieben": ["Logic · Pushing", "Logika · Przesuwanie"], "Logik · Spiegeln": ["Logic · Mirroring", "Logika · Odbicie"], "Logik · Verbinden": ["Logic · Connecting", "Logika · Łączenie"], "Logik · Lenken": ["Logic · Steering", "Logika · Kierowanie"], "Logik · Kombinieren": ["Logic · Deduction", "Logika · Dedukcja"],
-    ["Kisten rutschen, bis etwas sie stoppt. Die schwere braucht Anlauf. " + L]: ["Crates slide until something stops them. The heavy one needs a run-up. " + LE, "Skrzynie ślizgają się, aż coś je zatrzyma. Ciężka wymaga rozbiegu. " + LP],
-    ["Ein Zug bewegt zwei Roboter, einer davon spiegelverkehrt. " + L]: ["One move steers two robots, one of them mirrored. " + LE, "Jeden ruch porusza dwa roboty, z czego jeden w lustrzanym odbiciu. " + LP],
-    ["Jede Gabelung halbiert den Druck. Jeder Kreis braucht genau seine Zahl. " + L]: ["Every fork splits the pressure in half. Each circle needs exactly its number. " + LE, "Każde rozgałęzienie dzieli ciśnienie na pół. Każde koło potrzebuje dokładnie swojej liczby. " + LP],
-    ["Spiegel setzen, bis jeder Strahl sein Ziel trifft. " + L]: ["Place mirrors until every beam hits its target. " + LE, "Ustawiaj lustra, aż każdy promień trafi w swój cel. " + LP],
-    ["Reine Logik: Wo dürfen die Sterne stehen? " + L]: ["Pure logic: where can the stars go? " + LE, "Czysta logika: gdzie mogą stać gwiazdy? " + LP],
+    "Ein Schubs, und die Kiste saust davon. Aber wo bleibt sie stehen?": ["One push and the crate shoots off. But where will it stop?", "Jedno pchnięcie i skrzynia mknie przed siebie. Tylko gdzie się zatrzyma?"],
+    "Du steuerst zwei Roboter zugleich. Einer macht alles spiegelverkehrt.": ["You steer two robots at once. One moves like a mirror image.", "Sterujesz dwoma robotami naraz. Jeden robi wszystko w lustrzanym odbiciu."],
+    "Dreh die Rohre, bis alles leuchtet. Doch jede Gabelung halbiert den Druck!": ["Turn the pipes until everything glows. But every fork halves the pressure!", "Obracaj rury, aż wszystko rozbłyśnie. Ale każde rozgałęzienie dzieli ciśnienie na pół!"],
+    "Lenk die Strahlen mit Spiegeln ins Ziel. Rot und Blau ergeben Violett.": ["Guide the beams to their targets with mirrors. Red plus blue makes violet.", "Skieruj promienie lustrami do celu. Czerwony i niebieski dają fioletowy."],
+    "Sterne dulden keine Nachbarn. Findest du für jeden den einen Platz?": ["Stars can't stand neighbours. Can you find the one spot for each?", "Gwiazdy nie znoszą sąsiadów. Znajdziesz dla każdej to jedyne miejsce?"],
     "Privater Familienbereich · wird von Suchmaschinen nicht erfasst": ["Private family area · not listed by search engines", "Prywatna strefa rodzinna · niewidoczna w wyszukiwarkach"],
     "Englisch": ["English", "Angielski"], "Spanisch": ["Spanish", "Hiszpański"], "Deutsch": ["German", "Niemiecki"], "Mathe": ["Maths", "Matematyka"], "Vokabeln": ["Vocabulary", "Słówka"], "Unregelmäßige Verben": ["Irregular verbs", "Czasowniki nieregularne"], "Vokabeln Unidad 3": ["Vocabulary Unidad 3", "Słówka Unidad 3"], "Mathe-Test 1": ["Maths test 1", "Test z matematyki 1"], "Mathe-Test 2": ["Maths test 2", "Test z matematyki 2"],
     "Spaniens Flüsse": ["Rivers of Spain", "Rzeki Hiszpanii"], "Lernen": ["Learn", "Nauka"], "Auswählen": ["Choose", "Wybieranie"], "Eintippen": ["Type", "Wpisywanie"], "Auf der Karte": ["On the map", "Na mapie"], "Vokabeln: Karteikarten": ["Vocabulary: flashcards", "Słówka: fiszki"], "Vokabeln: Ins Heft": ["Vocabulary: in your notebook", "Słówka: do zeszytu"], "Lernwörter": ["Spelling words", "Słowa do nauki"]
