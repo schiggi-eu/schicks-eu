@@ -19,6 +19,18 @@
 .sprache button{min-height:44px;padding:0 14px;border:0;border-radius:11px;background:none;font:600 15px var(--sans);color:var(--deep);cursor:pointer}
 .sprache [aria-pressed=true]{background:var(--deep);color:#fff}
 @media(min-width:861px){.dd+.dd .dd-menu{left:auto;right:-18px}}
+.grid>.spiele{overflow:hidden;min-height:290px;padding-right:46%;border-radius:20px}
+.grid>.spiele::before{display:none}
+.spiele>*{position:relative}
+.spiele .bild{position:absolute;right:0;top:0;width:62%;height:100%;object-fit:cover;object-position:100% 50%}
+.grid>.spiele::after{content:"";position:absolute;right:0;top:0;width:calc(62% + 1px);height:100%;background:linear-gradient(90deg,#fff 0,rgba(255,255,255,.9) 22%,rgba(255,255,255,0) 62%);pointer-events:none}
+.spiele>:not(.bild){z-index:1}
+.spiele .badge{white-space:nowrap}
+.spiele .badge.rot{background:#c62828;color:#fff}
+.spiele-seite h2{text-wrap:balance}
+.spiele-seite .card p{color:#24435a;margin-bottom:18px}
+.grid>.spiele .go{margin-top:auto}
+@media(max-width:1000px) and (min-width:701px),(max-width:480px){.grid>.spiele{padding-right:38%;min-height:325px}.spiele .bild{width:54%}.grid>.spiele::after{width:calc(54% + 1px);background:linear-gradient(90deg,#fff 0,rgba(255,255,255,.9) 32%,rgba(255,255,255,0) 80%)}.spiele .bild[src*=galaxy]{object-position:64% 50%}}
 </style>
 </head>
 <body>
@@ -98,37 +110,43 @@
       <div class="sprache" role="group" aria-label="Language / Sprache / Język"><button lang="en" aria-label="English">EN</button><button lang="de" aria-label="Deutsch">DE</button><button lang="pl" aria-label="Polski">PL</button></div></div>
     <div class="grid">
       <article class="card spiele">
-        <div class="card-top"><span class="badge">3D-Abenteuer</span><span class="emoji" aria-hidden="true">🚀</span></div>
+        <img class="bild" src="vorschau/galaxy.avif" width="800" height="700" alt="">
+        <div class="card-top"><span class="badge rot">3D-Abenteuer</span></div>
         <h2>Galaxy Rescue – Teile 1 bis 4</h2>
         <p>Bring Sternenwal-Baby Nimbo nach Hause. Quer durch die Galaxie, allein oder zu zweit.</p>
         <a class="go" href="galaxy-rescue/index.html">Spielen →</a>
       </article>
       <article class="card spiele">
-        <div class="card-top"><span class="badge">Logik · Schieben</span><span class="emoji" aria-hidden="true">📦</span></div>
+        <img class="bild" src="vorschau/kisten.svg" width="800" height="700" alt="">
+        <div class="card-top"><span class="badge">Logik · Schieben</span></div>
         <h2>Kisten auf Eis</h2>
         <p>Ein Schubs, und die Kiste saust davon. Aber wo bleibt sie stehen?</p>
         <a class="go" href="kisten/index.html">Spielen →</a>
       </article>
       <article class="card spiele">
-        <div class="card-top"><span class="badge">Logik · Spiegeln</span><span class="emoji" aria-hidden="true">🤖</span></div>
+        <img class="bild" src="vorschau/zwei.svg" width="800" height="700" alt="">
+        <div class="card-top"><span class="badge">Logik · Spiegeln</span></div>
         <h2>Zwei auf einmal</h2>
         <p>Du steuerst zwei Roboter zugleich. Einer macht alles spiegelverkehrt.</p>
         <a class="go" href="zwei/index.html">Spielen →</a>
       </article>
       <article class="card spiele">
-        <div class="card-top"><span class="badge">Logik · Verbinden</span><span class="emoji" aria-hidden="true">🔧</span></div>
+        <img class="bild" src="vorschau/rohre.svg" width="800" height="700" alt="">
+        <div class="card-top"><span class="badge">Logik · Verbinden</span></div>
         <h2>Rohre unter Druck</h2>
         <p>Dreh die Rohre, bis alles leuchtet. Doch jede Gabelung halbiert den Druck!</p>
         <a class="go" href="rohre/index.html">Spielen →</a>
       </article>
       <article class="card spiele">
-        <div class="card-top"><span class="badge">Logik · Lenken</span><span class="emoji" aria-hidden="true">🔦</span></div>
+        <img class="bild" src="vorschau/laser.svg" width="800" height="700" alt="">
+        <div class="card-top"><span class="badge">Logik · Lenken</span></div>
         <h2>Laserlabor</h2>
         <p>Lenk die Strahlen mit Spiegeln ins Ziel. Rot und Blau ergeben Violett.</p>
         <a class="go" href="laser/index.html">Spielen →</a>
       </article>
       <article class="card spiele">
-        <div class="card-top"><span class="badge">Logik · Kombinieren</span><span class="emoji" aria-hidden="true">⭐</span></div>
+        <img class="bild" src="vorschau/sterne.svg" width="800" height="700" alt="">
+        <div class="card-top"><span class="badge">Logik · Kombinieren</span></div>
         <h2>Sternenschlacht</h2>
         <p>Sterne dulden keine Nachbarn. Findest du für jeden den einen Platz?</p>
         <a class="go" href="sterne/index.html">Spielen →</a>
